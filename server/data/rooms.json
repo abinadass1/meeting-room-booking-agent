@@ -1,0 +1,32 @@
+[
+  {
+    "room_id": "R001",
+    "room_name": "Everest",
+    "capacity": 10,
+    "facilities": ["projector", "video_call", "whiteboard"]
+  },
+  {
+    "room_id": "R002",
+    "room_name": "Nilgiri",
+    "capacity": 6,
+    "facilities": ["video_call", "whiteboard"]
+  },
+  {
+    "room_id": "R003",
+    "room_name": "Ooty",
+    "capacity": 4,
+    "facilities": ["projector"]
+  },
+  {
+    "room_id": "R004",
+    "room_name": "Kodaikanal",
+    "capacity": 8,
+    "facilities": ["video_call", "projector"]
+  },
+  {
+    "room_id": "R005",
+    "room_name": "Yercaud",
+    "capacity": 12,
+    "facilities": ["whiteboard", "projector"]
+  }
+]
