@@ -1,23 +1,42 @@
 
 import asyncio
+from pathlib import Path
 
 from dotenv import load_dotenv
+
+# -------------------------------------------------
+# LOAD ENVIRONMENT VARIABLES
+# -------------------------------------------------
+
+BASE_DIR = Path(__file__).resolve().parent
+ENV_FILE = BASE_DIR / ".env"
+
+load_dotenv(dotenv_path=ENV_FILE, override=True)
+
+
+# -------------------------------------------------
+# IMPORT PROJECT MODULES
+# -------------------------------------------------
 
 from client.mcp_client import MCPBookingClient
 from agent.agent import MeetingRoomAgent
 
 
-async def main():
+# -------------------------------------------------
+# MAIN APPLICATION
+# -------------------------------------------------
 
-    load_dotenv()
+async def main():
 
     mcp_client = MCPBookingClient()
     agent = None
 
     try:
 
+        # Connect to MCP server.
         await mcp_client.connect()
 
+        # Initialize Gemini agent after loading .env.
         agent = MeetingRoomAgent(mcp_client)
 
         print("\n======================================")
@@ -27,6 +46,7 @@ async def main():
         print("Type 'exit' to stop the assistant.")
         print("Type 'reset' to start a new conversation.")
 
+        # Interactive conversation loop.
         while True:
 
             user_message = input("\nYou: ").strip()
@@ -60,6 +80,10 @@ async def main():
                     str(error)
                 )
 
+    except KeyboardInterrupt:
+
+        print("\nApplication interrupted by user.")
+
     except Exception as error:
 
         print(
@@ -70,11 +94,16 @@ async def main():
 
     finally:
 
-        if agent is not None:
-            agent.close()
-
+        # Always close the MCP connection.
         await mcp_client.close()
 
+        print("MCP connection closed.")
+
+
+# -------------------------------------------------
+# APPLICATION ENTRY POINT
+# -------------------------------------------------
 
 if __name__ == "__main__":
+
     asyncio.run(main())
