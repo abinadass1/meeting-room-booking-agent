@@ -160,11 +160,29 @@ class MeetingRoomAgent:
             else:
                 content.append(str(item))
 
+        content_text = "\n".join(content)
+
+        # Check MCP protocol-level errors.
+        is_error = bool(
+            getattr(result, "isError", False)
+        )
+
+        # Check application/business-rule errors.
+        try:
+
+            response_data = json.loads(content_text)
+
+            if isinstance(response_data, dict):
+
+                if response_data.get("isError") is True:
+                    is_error = True
+
+        except (json.JSONDecodeError, TypeError):
+            pass
+
         return {
-            "content": "\n".join(content),
-            "is_error": bool(
-                getattr(result, "isError", False)
-            )
+            "content": content_text,
+            "is_error": is_error
         }
 
     # -----------------------------------------
